@@ -57,7 +57,7 @@ export default function Navbar() {
           whileHover={{ scale: 1.05 }}
           onClick={(e) => { e.preventDefault(); scrollTo('hero') }}
         >
-          Siva<span>priya</span>
+          My<span>Profile</span>
         </motion.a>
 
         <ul className="nav-links desktop">

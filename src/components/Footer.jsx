@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-content">
         <div className="footer-left">
-          <span className="footer-logo">Siva<span>priya</span></span>
+          <span className="footer-logo">My<span>Profile</span></span>
           <p>&copy; {new Date().getFullYear()} Sivapriya B. All rights reserved.</p>
         </div>
         <div className="footer-social">
