@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { FaPython, FaHtml5, FaCss3Alt, FaAws, FaJava } from 'react-icons/fa'
-import { SiDjango, SiJavascript, SiC } from 'react-icons/si'
+import { SiDjango, SiJavascript, SiC, SiMysql } from 'react-icons/si'
 
 const skills = [
   { name: 'Java', icon: FaJava, level: 80, color: '#007396' },
@@ -10,6 +10,7 @@ const skills = [
   { name: 'HTML', icon: FaHtml5, level: 90, color: '#E34F26' },
   { name: 'CSS', icon: FaCss3Alt, level: 85, color: '#1572B6' },
   { name: 'JavaScript', icon: SiJavascript, level: 75, color: '#F7DF1E' },
+  { name: 'MySQL', icon: SiMysql, level: 70, color: '#4479A1' },
   { name: 'Django', icon: SiDjango, level: 70, color: '#092E20' },
   { name: 'Azure', icon: FaAws, level: 65, color: '#0078D4' },
 ]

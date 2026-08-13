@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { FaAws } from 'react-icons/fa'
+import { FaAws, FaRobot } from 'react-icons/fa'
 import { FiCalendar } from 'react-icons/fi'
 
 const certifications = [
@@ -10,6 +10,13 @@ const certifications = [
     date: 'Certified',
     icon: FaAws,
     color: '#0078D4',
+  },
+  {
+    title: 'AI Fullstack Development',
+    institution: 'Certification Program',
+    date: 'Certified',
+    icon: FaRobot,
+    color: '#8b5cf6',
   },
 ]
 
