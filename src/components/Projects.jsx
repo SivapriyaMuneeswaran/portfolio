@@ -58,7 +58,9 @@ export default function Projects() {
                 MQ7, and DHT11 sensors for real-time data acquisition. Implemented Wi-Fi-based data
                 transmission using ESP8266 and integrated cloud storage and visualization via ThingSpeak
                 API. Built a Python-based machine learning classification model to analyze sensor data
-                and categorize air quality levels.
+                and categorize air quality levels, enabling intelligent monitoring and early detection
+                of pollution conditions. Designed the system with a focus on scalability, automation,
+                and data-driven decision-making.
               </p>
 
               <div className="project-features-grid">
