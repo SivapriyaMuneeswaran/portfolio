@@ -86,7 +86,7 @@ export default function Hero() {
         </motion.p>
 
         <motion.div variants={itemVariants} className="hero-buttons">
-          <a href="/SIVAPRIYA_B_Resume.pdf" download="Sivapriya_B_Resume.pdf" className="btn btn-download">
+          <a href="/SIVAPRIYA_B_CV.pdf" download="Sivapriya_B_CV.pdf" className="btn btn-download">
             <FiDownload /> Download CV
           </a>
           <motion.button
