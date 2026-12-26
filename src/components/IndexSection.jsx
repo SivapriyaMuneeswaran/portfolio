@@ -1,5 +1,6 @@
 import { FaMicrosoft, FaRobot } from 'react-icons/fa'
 import { certifications, internship, projects } from '../data/portfolio'
+import { BlurFade } from './magicui/BlurFade'
 
 const certIcons = {
   azure: FaMicrosoft,
@@ -9,7 +10,7 @@ const certIcons = {
 export default function IndexSection({ shortlistIds, onToggleShortlist }) {
   return (
     <section id="index" className="piece-6" aria-labelledby="index-heading">
-      <div className="records">
+      <BlurFade className="records" inView offset={12} duration={0.48}>
         <div className="index-header">
           <h2 id="index-heading">Work, internship, and certifications</h2>
           <p className="sample-note">
@@ -84,7 +85,7 @@ export default function IndexSection({ shortlistIds, onToggleShortlist }) {
             })}
           </ul>
         </div>
-      </div>
+      </BlurFade>
     </section>
   )
 }

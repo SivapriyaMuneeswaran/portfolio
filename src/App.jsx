@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { MotionConfig } from 'framer-motion'
+import { ScrollProgress } from './components/magicui/ScrollProgress'
 import Opening from './components/Opening'
 import SelectionSection from './components/SelectionSection'
 import ChoiceSection from './components/ChoiceSection'
@@ -22,7 +24,8 @@ function App() {
   const clearShortlist = () => setShortlistIds([])
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <ScrollProgress />
       <a href="#work" className="skip-link">
         Skip to selected work
       </a>
@@ -47,7 +50,7 @@ function App() {
         </div>
       </main>
       <Footer />
-    </>
+    </MotionConfig>
   )
 }
 

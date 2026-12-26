@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/portfolio'
+import { BlurFade } from './magicui/BlurFade'
+import { ShimmerButton } from './magicui/ShimmerButton'
 
 const navItems = [
   { href: '#work', label: 'Work' },
@@ -95,11 +97,15 @@ export default function Opening() {
         </div>
       )}
 
-      <h1 className="title">{profile.name}</h1>
+      <BlurFade className="title" delay={0.05} duration={0.5} offset={14}>
+        <h1>{profile.name}</h1>
+      </BlurFade>
 
-      <p className="context">
-        Software developer in Madurai building Python, React, Django, and IoT systems. B.E. Computer Science, class of 2026.
-      </p>
+      <BlurFade className="context" delay={0.14} duration={0.5} offset={12}>
+        <p>
+          Software developer in Madurai building Python, React, Django, and IoT systems. B.E. Computer Science, class of 2026.
+        </p>
+      </BlurFade>
 
       <div className="work" aria-hidden="true">
         <picture>
@@ -114,17 +120,17 @@ export default function Opening() {
         </picture>
       </div>
 
-      <div className="action">
-        <a href="#work" className="ts-button">
-          <span>View selected work</span>
-        </a>
+      <BlurFade className="action" delay={0.22} duration={0.5} offset={10}>
+        <ShimmerButton href="#work">
+          View selected work
+        </ShimmerButton>
         <div className="hero-sub-action">
           Open to entry-level roles ·{' '}
           <a href={profile.cvHref} download={profile.cvFilename}>
             Download CV (PDF)
           </a>
         </div>
-      </div>
+      </BlurFade>
     </section>
   )
 }

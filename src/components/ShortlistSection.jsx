@@ -1,11 +1,13 @@
 import { projects } from '../data/portfolio'
+import { BlurFade } from './magicui/BlurFade'
 
 export default function ShortlistSection({ shortlistIds, onToggleShortlist, onClearShortlist }) {
   const chosenProjects = projects.filter((project) => shortlistIds.includes(project.id))
 
   return (
     <section id="shortlist" className="piece-8" aria-labelledby="shortlist-heading">
-      <div className="work shortlist-panel">
+      <BlurFade className="work" inView offset={12} duration={0.48}>
+      <div className="shortlist-panel">
         <div className="shortlist-options" role="group" aria-label="Projects to discuss">
           {projects.map((project) => {
             const checked = shortlistIds.includes(project.id)
@@ -44,6 +46,7 @@ export default function ShortlistSection({ shortlistIds, onToggleShortlist, onCl
           )}
         </div>
       </div>
+      </BlurFade>
 
       <h2 id="shortlist-heading" className="heading">
         Pick projects to discuss

@@ -1,0 +1,224 @@
+/* Magic UI animation styles adapted for plain CSS & ui-ux-pro-max cobalt/zinc palette */
+
+.magic-scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2.5px;
+  z-index: 60;
+  transform-origin: 0% 50%;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 60%, var(--accent-mid) 100%);
+}
+
+/* BorderBeam */
+.magic-border-beam-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  border: var(--beam-width, 1.5px) solid transparent;
+  -webkit-mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) padding-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+.magic-border-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1;
+  background: linear-gradient(to left, var(--beam-from), var(--beam-to), transparent);
+}
+
+/* MagicCard */
+.magic-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid transparent;
+  background: var(--mc-surface, var(--surface));
+}
+
+.magic-card-inner-bg {
+  position: absolute;
+  inset: 1px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--mc-surface, var(--surface));
+}
+
+.magic-card-glow {
+  position: absolute;
+  inset: 1px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.magic-card:hover .magic-card-glow,
+.magic-card:focus-within .magic-card-glow {
+  opacity: var(--mc-opacity, 0.14);
+}
+
+.magic-card-content {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ShimmerButton */
+@keyframes magic-shimmer-slide {
+  to {
+    transform: translate(calc(100cqw - 100%), 0);
+  }
+}
+
+@keyframes magic-spin-around {
+  0% {
+    transform: translateZ(0) rotate(0deg);
+  }
+  15%,
+  35% {
+    transform: translateZ(0) rotate(90deg);
+  }
+  65%,
+  85% {
+    transform: translateZ(0) rotate(270deg);
+  }
+  100% {
+    transform: translateZ(0) rotate(360deg);
+  }
+}
+
+.magic-shimmer-btn {
+  --spread: 90deg;
+  --shimmer-color: #93c5fd;
+  --radius: 2px;
+  --speed: 3.4s;
+  --cut: 1.5px;
+  --bg: var(--primary);
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 3.1em;
+  padding: 0.78em 1.6em;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--on-primary);
+  font: inherit;
+  font-size: clamp(0.95rem, 1.05vw, 1.075rem);
+  font-weight: 590;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateZ(0);
+  transition: transform 220ms ease, background-color 220ms ease;
+}
+
+.magic-shimmer-btn:hover {
+  transform: translateY(-1px);
+}
+
+.magic-shimmer-btn:active {
+  transform: translateY(1px);
+}
+
+.magic-shimmer-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.magic-shimmer-spark-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: visible;
+  filter: blur(2px);
+  container-type: size;
+  pointer-events: none;
+}
+
+.magic-shimmer-spark {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: 1;
+  height: 100cqh;
+  animation: magic-shimmer-slide var(--speed) ease-in-out infinite alternate;
+}
+
+.magic-shimmer-spark-inner {
+  position: absolute;
+  inset: -100%;
+  width: auto;
+  background: conic-gradient(
+    from calc(270deg - (var(--spread) * 0.5)),
+    transparent 0,
+    var(--shimmer-color) var(--spread),
+    transparent var(--spread)
+  );
+  animation: magic-spin-around calc(var(--speed) * 2) infinite linear;
+}
+
+.magic-shimmer-highlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: var(--radius);
+  box-shadow: inset 0 -8px 14px rgba(255, 255, 255, 0.08);
+  transition: box-shadow 260ms ease;
+}
+
+.magic-shimmer-btn:hover .magic-shimmer-highlight {
+  box-shadow: inset 0 -6px 14px rgba(147, 197, 253, 0.22);
+}
+
+.magic-shimmer-backdrop {
+  position: absolute;
+  inset: var(--cut);
+  z-index: -2;
+  border-radius: calc(var(--radius) - 0.5px);
+  background: var(--bg);
+  pointer-events: none;
+}
+
+.magic-shimmer-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .magic-scroll-progress,
+  .magic-border-beam-wrap,
+  .magic-shimmer-spark-wrap {
+    display: none;
+  }
+
+  .magic-shimmer-btn,
+  .magic-shimmer-highlight,
+  .magic-card-glow {
+    transition: none;
+  }
+
+  .magic-shimmer-spark,
+  .magic-shimmer-spark-inner {
+    animation: none;
+  }
+}

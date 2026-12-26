@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { projects, schedulerCrops } from '../data/portfolio'
+import { AnimatedListItem } from './magicui/AnimatedList'
+import { BlurFade } from './magicui/BlurFade'
 
 const scheduler = projects.find((project) => project.id === 'ai-scheduler')
 
@@ -30,7 +32,8 @@ export default function CropSection() {
         Inside the scheduler queue
       </h2>
 
-      <div className="work crop-diagram" aria-live="polite">
+      <BlurFade className="work" inView offset={12} duration={0.48}>
+      <div className="crop-diagram" aria-live="polite">
         <div className="crop-map-strip" aria-label="Position within full system">
           <span className={`crop-map-node ${view.id === 'overview' ? 'is-highlighted' : ''}`}>
             React frontend
@@ -49,18 +52,20 @@ export default function CropSection() {
           </span>
         </div>
 
-        <div className="crop-nodes-grid">
+        <div key={view.id} className="crop-nodes-grid">
           {view.nodes.map((node, index) => (
-            <div
+            <AnimatedListItem
               key={node.id}
+              index={index}
               className={`crop-node ${view.id === 'dispatch' || index === 3 ? 'is-accent' : ''}`}
             >
               <h3>{node.title}</h3>
               <p>{node.detail}</p>
-            </div>
+            </AnimatedListItem>
           ))}
         </div>
       </div>
+      </BlurFade>
 
       <p className="context">{view.caption}</p>
     </section>

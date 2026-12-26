@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { projects } from '../data/portfolio'
+import { BlurFade } from './magicui/BlurFade'
+import { MagicCard } from './magicui/MagicCard'
 
 const anchorProject = projects.find((project) => project.id === 'invoicing')
 const swapOptions = projects.filter((project) => project.id !== 'invoicing')
@@ -10,7 +12,7 @@ export default function ChoiceSection() {
 
   return (
     <section id="compare" className="piece-3" aria-labelledby="compare-heading">
-      <div className="heading">
+      <BlurFade className="heading" inView offset={12} duration={0.45}>
         <div className="compare-header">
           <h2 id="compare-heading" className="heading">
             How two systems differ
@@ -29,41 +31,61 @@ export default function ChoiceSection() {
             ))}
           </div>
         </div>
-      </div>
+      </BlurFade>
 
-      <article className="other compare-card compare-card-anchor">
-        <p className="compare-meta">
-          Fixed reference · {anchorProject.kind} · {anchorProject.team}
-        </p>
-        <h3>{anchorProject.title}</h3>
-        <p>{anchorProject.summary}</p>
-        <ul className="compare-tech" aria-label="Technologies used">
-          {anchorProject.tech.map((tech) => (
-            <li key={tech}>{tech}</li>
-          ))}
-        </ul>
-        <p className="compare-diff">
-          <strong>Key difference:</strong> {anchorProject.oneLineDiff}
-        </p>
-      </article>
-
-      <article className="work compare-card compare-card-swap" aria-live="polite">
-        <div key={rightProject.id} className="compare-card-swap-inner is-entering" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%' }}>
+      <MagicCard
+        className="other"
+        surfaceColor="var(--paper-alt)"
+        borderColor="var(--line)"
+        gradientFrom="#2563eb"
+        gradientTo="#93c5fd"
+        gradientColor="#2563eb"
+        gradientOpacity={0.07}
+      >
+        <article className="compare-card compare-card-anchor" style={{ border: 'none', background: 'transparent' }}>
           <p className="compare-meta">
-            Selected comparison · {rightProject.kind} · {rightProject.team}
+            Fixed reference · {anchorProject.kind} · {anchorProject.team}
           </p>
-          <h3>{rightProject.title}</h3>
-          <p>{rightProject.summary}</p>
+          <h3>{anchorProject.title}</h3>
+          <p>{anchorProject.summary}</p>
           <ul className="compare-tech" aria-label="Technologies used">
-            {rightProject.tech.map((tech) => (
+            {anchorProject.tech.map((tech) => (
               <li key={tech}>{tech}</li>
             ))}
           </ul>
           <p className="compare-diff">
-            <strong>Key difference:</strong> {rightProject.oneLineDiff}
+            <strong>Key difference:</strong> {anchorProject.oneLineDiff}
           </p>
-        </div>
-      </article>
+        </article>
+      </MagicCard>
+
+      <MagicCard
+        className="work"
+        surfaceColor="var(--ink)"
+        borderColor="rgba(255, 255, 255, 0.08)"
+        gradientFrom="#3b82f6"
+        gradientTo="#93c5fd"
+        gradientColor="#3b82f6"
+        gradientOpacity={0.16}
+      >
+        <article className="compare-card compare-card-swap" aria-live="polite" style={{ border: 'none', background: 'transparent' }}>
+          <div key={rightProject.id} className="compare-card-swap-inner is-entering" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', height: '100%' }}>
+            <p className="compare-meta">
+              Selected comparison · {rightProject.kind} · {rightProject.team}
+            </p>
+            <h3>{rightProject.title}</h3>
+            <p>{rightProject.summary}</p>
+            <ul className="compare-tech" aria-label="Technologies used">
+              {rightProject.tech.map((tech) => (
+                <li key={tech}>{tech}</li>
+              ))}
+            </ul>
+            <p className="compare-diff">
+              <strong>Key difference:</strong> {rightProject.oneLineDiff}
+            </p>
+          </div>
+        </article>
+      </MagicCard>
     </section>
   )
 }

@@ -1,4 +1,5 @@
 import { sampleInvoiceRows } from '../data/portfolio'
+import { BlurFade } from './magicui/BlurFade'
 
 const stageClass = {
   Paid: 'stage-paid',
@@ -10,7 +11,8 @@ const stageClass = {
 export default function InvoicingSection() {
   return (
     <section id="invoicing" className="piece-5" aria-labelledby="invoicing-heading">
-      <div className="work ledger-wrap">
+      <BlurFade className="work" inView offset={12} duration={0.48}>
+      <div className="ledger-wrap">
         <div className="ledger-head">
           <strong>Payment lifecycle ledger</strong>
           <span>Sample layout — fictional client entries</span>
@@ -42,8 +44,9 @@ export default function InvoicingSection() {
           </tbody>
         </table>
       </div>
+      </BlurFade>
 
-      <div className="heading piece-5-aside">
+      <BlurFade className="heading piece-5-aside" inView delay={0.08} offset={12} duration={0.48}>
         <h2 id="invoicing-heading" className="heading">
           Automated invoicing and reconciliation
         </h2>
@@ -53,7 +56,7 @@ export default function InvoicingSection() {
         <p className="sample-note">
           Server-side PDF generation keeps issued invoices consistent across client records.
         </p>
-      </div>
+      </BlurFade>
     </section>
   )
 }

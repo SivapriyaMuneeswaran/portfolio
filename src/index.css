@@ -199,6 +199,19 @@ body {
   z-index: 2;
 }
 
+.ts-spectrum > .title h1 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.ts-spectrum > .context p {
+  margin: 0;
+  font: inherit;
+  line-height: inherit;
+}
+
 .ts-spectrum > .title {
   grid-area: title;
   margin: clamp(1.5rem, 4.5svh, 4.5rem) 0 0;
@@ -432,6 +445,8 @@ body {
 }
 
 .signal-panel {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--line);
   padding: clamp(1.25rem, 2.5vw, 2.25rem);
@@ -1540,7 +1555,8 @@ body {
     padding-inline: var(--space);
   }
 
-  .ts-spectrum > .action > .ts-button {
+  .ts-spectrum > .action > .ts-button,
+  .ts-spectrum > .action > .magic-shimmer-btn {
     width: 100%;
     max-width: 320px;
   }

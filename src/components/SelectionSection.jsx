@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { projects, sampleAirReadings } from '../data/portfolio'
+import { BlurFade } from './magicui/BlurFade'
+import { BorderBeam } from './magicui/BorderBeam'
 
 export default function SelectionSection() {
   const [selectedId, setSelectedId] = useState(sampleAirReadings[0].id)
@@ -8,8 +10,9 @@ export default function SelectionSection() {
 
   return (
     <section id="work" className="piece-2" aria-labelledby="work-heading">
-      <div className="work">
+      <BlurFade className="work" inView offset={12} duration={0.48}>
         <div className="signal-panel">
+          <BorderBeam size={140} duration={10} borderWidth={1.5} colorFrom="#2563eb" colorTo="#60a5fa" />
           <div className="signal-panel-head">
             <div>
               <h2 id="work-heading">Smart Air Quality Monitoring</h2>
@@ -65,9 +68,10 @@ export default function SelectionSection() {
             <p>{current.outcome}</p>
           </div>
         </div>
-      </div>
+      </BlurFade>
 
-      <aside className="records" aria-label="Selected projects in order">
+      <BlurFade className="records" inView delay={0.1} offset={12} duration={0.48}>
+      <aside aria-label="Selected projects in order">
         <p className="records-lead">Four documented builds, in reading order</p>
         <ul className="selection-list">
           {projects.map((project) => (
@@ -92,6 +96,7 @@ export default function SelectionSection() {
           ))}
         </ul>
       </aside>
+      </BlurFade>
     </section>
   )
 }

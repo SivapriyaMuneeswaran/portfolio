@@ -2,6 +2,7 @@ import { FaCss3Alt, FaHtml5, FaJava, FaPython, FaReact } from 'react-icons/fa'
 import { SiC, SiCelery, SiDjango, SiJavascript, SiMysql } from 'react-icons/si'
 import { VscAzure } from 'react-icons/vsc'
 import { education, profile, skillGroups } from '../data/portfolio'
+import { BlurFade } from './magicui/BlurFade'
 
 const skillIconMap = {
   Java: FaJava,
@@ -27,7 +28,8 @@ export default function RoleSection() {
         {profile.summary}
       </p>
 
-      <div className="records role-facts">
+      <BlurFade className="records" inView offset={12} duration={0.48}>
+      <div className="role-facts">
         <div className="role-fact-row">
           <h3>Education</h3>
           <div className="role-fact-body edu-list">
@@ -82,6 +84,7 @@ export default function RoleSection() {
           </div>
         </div>
       </div>
+      </BlurFade>
     </section>
   )
 }

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { FaLinkedinIn } from 'react-icons/fa'
 import { FiDownload, FiMail, FiMapPin, FiPhone } from 'react-icons/fi'
 import { profile, projects } from '../data/portfolio'
+import { BlurFade } from './magicui/BlurFade'
+import { BorderBeam } from './magicui/BorderBeam'
 
 export default function EnquirySection({ shortlistIds }) {
   const [formState, setFormState] = useState({
@@ -39,7 +41,9 @@ export default function EnquirySection({ shortlistIds }) {
 
   return (
     <section id="contact" className="piece-9" aria-labelledby="contact-heading">
-      <aside className="work enquiry-bookend" aria-label="Selected projects and direct contact">
+      <BlurFade className="work" inView offset={12} duration={0.48}>
+      <aside className="enquiry-bookend" aria-label="Selected projects and direct contact">
+        <BorderBeam size={120} duration={11} delay={2} borderWidth={1.5} colorFrom="#3b82f6" colorTo="#93c5fd" />
         <div>
           <h2>Selected for this conversation</h2>
           {chosenProjects.length > 0 ? (
@@ -89,6 +93,7 @@ export default function EnquirySection({ shortlistIds }) {
           </li>
         </ul>
       </aside>
+      </BlurFade>
 
       <div className="context enquiry-context-block">
         <h2 id="contact-heading">Start a conversation</h2>
