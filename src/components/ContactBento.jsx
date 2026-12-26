@@ -56,7 +56,7 @@ export default function ContactBento({
         <div className="contact-grid">
           <BlurFade className="span-5" inView duration={0.4} offset={10}>
             <aside className="bento-card-dark" aria-label="Selected projects and direct contact">
-              <BorderBeam size={120} duration={11} delay={1.5} borderWidth={1.5} colorFrom="#3b82f6" colorTo="#93c5fd" />
+              <BorderBeam size={120} duration={11} delay={1.5} borderWidth={1.5} colorFrom="#10b981" colorTo="#86efac" />
 
               <div className="contact-dark-inner">
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
@@ -64,7 +64,7 @@ export default function ContactBento({
                     <h3 style={{ fontSize: '1.35rem', marginBottom: '0.35rem' }}>
                       Direct contact
                     </h3>
-                    <p style={{ color: '#d4d4d8', fontSize: '0.94rem' }}>
+                    <p style={{ color: '#cbd5e1', fontSize: '0.94rem' }}>
                       Reach out directly or attach projects from the showcase above into your email draft.
                     </p>
                   </div>
@@ -99,7 +99,7 @@ export default function ContactBento({
                         ))}
                       </div>
                     ) : (
-                      <p style={{ fontSize: '0.84rem', color: '#a1a1aa' }}>
+                      <p style={{ fontSize: '0.84rem', color: '#94a3b8' }}>
                         No projects attached — your message will be sent as a general inquiry.
                       </p>
                     )}

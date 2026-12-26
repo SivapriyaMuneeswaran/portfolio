@@ -3,10 +3,10 @@ export function ShimmerButton({
   href,
   children,
   className = '',
-  shimmerColor = '#93c5fd',
+  shimmerColor = '#dcfce7',
   shimmerDuration = '3.4s',
-  background = 'var(--primary)',
-  borderRadius = '2px',
+  background = 'var(--accent)',
+  borderRadius = '10px',
   ...props
 }) {
   const Component = href ? 'a' : 'button'

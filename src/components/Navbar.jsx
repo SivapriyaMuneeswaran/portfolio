@@ -103,7 +103,7 @@ export default function Navbar() {
           aria-label="Site navigation"
         >
           <div className="mobile-drawer-head">
-            <span className="brand-link" style={{ color: '#fafafa' }}>
+            <span className="brand-link" style={{ color: '#f8fafc' }}>
               <span className="brand-mark" aria-hidden="true">SB</span>
               <span>{profile.name}</span>
             </span>

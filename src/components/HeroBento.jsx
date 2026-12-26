@@ -74,7 +74,7 @@ export default function HeroBento() {
 
           <BlurFade className="hero-side-col" delay={0.12} duration={0.45} offset={10}>
             <aside className="bento-card-dark hero-profile-card" aria-label="Quick profile facts">
-              <BorderBeam size={110} duration={10} borderWidth={1.5} colorFrom="#2563eb" colorTo="#93c5fd" />
+              <BorderBeam size={110} duration={10} borderWidth={1.5} colorFrom="#10b981" colorTo="#86efac" />
               <div className="profile-card-head">
                 <h2 style={{ fontSize: '1.15rem', fontWeight: 600 }}>Profile snapshot</h2>
                 <span>Class of 2026</span>
@@ -84,7 +84,7 @@ export default function HeroBento() {
                 <li>
                   <span>Location</span>
                   <strong>
-                    <FiMapPin aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 4, color: '#93c5fd' }} />
+                    <FiMapPin aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 4, color: '#4ade80' }} />
                     {profile.location}
                   </strong>
                 </li>

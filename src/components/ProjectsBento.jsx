@@ -63,13 +63,13 @@ export default function ProjectsBento({ shortlistIds, onToggleShortlist }) {
             <MagicCard
               surfaceColor="var(--surface)"
               borderColor="var(--line)"
-              gradientFrom="#2563eb"
-              gradientTo="#93c5fd"
-              gradientColor="#2563eb"
-              gradientOpacity={0.07}
+              gradientFrom="#10b981"
+              gradientTo="#86efac"
+              gradientColor="#22c55e"
+              gradientOpacity={0.09}
             >
               <article className="proj-card-inner">
-                <BorderBeam size={130} duration={11} borderWidth={1.5} colorFrom="#2563eb" colorTo="#60a5fa" />
+                <BorderBeam size={130} duration={11} borderWidth={1.5} colorFrom="#10b981" colorTo="#86efac" />
 
                 <div className="proj-top">
                   <div>
@@ -141,12 +141,12 @@ export default function ProjectsBento({ shortlistIds, onToggleShortlist }) {
           <BlurFade className="span-5" inView delay={0.08} duration={0.4} offset={10}>
             <MagicCard
               className="bento-card-dark"
-              surfaceColor="var(--dark)"
-              borderColor="rgba(255,255,255,0.1)"
-              gradientFrom="#3b82f6"
-              gradientTo="#93c5fd"
-              gradientColor="#3b82f6"
-              gradientOpacity={0.14}
+              surfaceColor="var(--dark-card)"
+              borderColor="rgba(148, 163, 184, 0.22)"
+              gradientFrom="#22c55e"
+              gradientTo="#86efac"
+              gradientColor="#22c55e"
+              gradientOpacity={0.12}
               style={{ padding: 0 }}
             >
               <article className="proj-card-inner">
@@ -211,10 +211,10 @@ export default function ProjectsBento({ shortlistIds, onToggleShortlist }) {
             <MagicCard
               surfaceColor="var(--surface)"
               borderColor="var(--line)"
-              gradientFrom="#2563eb"
-              gradientTo="#93c5fd"
-              gradientColor="#2563eb"
-              gradientOpacity={0.07}
+              gradientFrom="#10b981"
+              gradientTo="#86efac"
+              gradientColor="#22c55e"
+              gradientOpacity={0.09}
             >
               <article className="proj-card-inner">
                 <div className="proj-top">
@@ -280,10 +280,10 @@ export default function ProjectsBento({ shortlistIds, onToggleShortlist }) {
             <MagicCard
               surfaceColor="var(--surface)"
               borderColor="var(--line)"
-              gradientFrom="#2563eb"
-              gradientTo="#93c5fd"
-              gradientColor="#2563eb"
-              gradientOpacity={0.07}
+              gradientFrom="#10b981"
+              gradientTo="#86efac"
+              gradientColor="#22c55e"
+              gradientOpacity={0.09}
             >
               <article className="proj-card-inner">
                 <div className="proj-top">
