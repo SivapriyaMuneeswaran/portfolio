@@ -42,7 +42,9 @@
   isolation: isolate;
   overflow: hidden;
   border: 1px solid transparent;
+  border-radius: var(--radius-xl);
   background: var(--mc-surface, var(--surface));
+  box-shadow: var(--shadow-sm);
 }
 
 .magic-card-inner-bg {

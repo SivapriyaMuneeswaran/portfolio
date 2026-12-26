@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { ScrollProgress } from './components/magicui/ScrollProgress'
-import Opening from './components/Opening'
-import SelectionSection from './components/SelectionSection'
-import ChoiceSection from './components/ChoiceSection'
-import CropSection from './components/CropSection'
-import InvoicingSection from './components/InvoicingSection'
-import IndexSection from './components/IndexSection'
-import RoleSection from './components/RoleSection'
-import ShortlistSection from './components/ShortlistSection'
-import EnquirySection from './components/EnquirySection'
+import Navbar from './components/Navbar'
+import BookPage from './components/BookPage'
+import BookPageIndicator from './components/BookPageIndicator'
+import HeroBento from './components/HeroBento'
+import ProjectsBento from './components/ProjectsBento'
+import SkillsBento from './components/SkillsBento'
+import ExperienceSection from './components/ExperienceSection'
+import ContactBento from './components/ContactBento'
 import Footer from './components/Footer'
 
 function App() {
@@ -26,30 +25,36 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ScrollProgress />
-      <a href="#work" className="skip-link">
-        Skip to selected work
+      <a href="#projects" className="skip-link">
+        Skip to projects
       </a>
+      <Navbar />
       <main>
-        <Opening />
-        <div className="ts-flow">
-          <SelectionSection />
-          <ChoiceSection />
-          <CropSection />
-          <InvoicingSection />
-          <IndexSection
+        <BookPage pageNumber={1} totalPages={5}>
+          <HeroBento />
+        </BookPage>
+        <BookPage pageNumber={2} totalPages={5}>
+          <ProjectsBento
             shortlistIds={shortlistIds}
             onToggleShortlist={toggleShortlist}
           />
-          <RoleSection />
-          <ShortlistSection
+        </BookPage>
+        <BookPage pageNumber={3} totalPages={5}>
+          <SkillsBento />
+        </BookPage>
+        <BookPage pageNumber={4} totalPages={5}>
+          <ExperienceSection />
+        </BookPage>
+        <BookPage pageNumber={5} totalPages={5}>
+          <ContactBento
             shortlistIds={shortlistIds}
             onToggleShortlist={toggleShortlist}
             onClearShortlist={clearShortlist}
           />
-          <EnquirySection shortlistIds={shortlistIds} />
-        </div>
+        </BookPage>
       </main>
       <Footer />
+      <BookPageIndicator />
     </MotionConfig>
   )
 }
